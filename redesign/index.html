@@ -288,6 +288,32 @@
   }
   .names b{ color: var(--ink); font-weight: 600; }
 
+  /* ---------- Founder ---------- */
+  .founder{ padding-top: var(--section); }
+  .portrait{
+    width: min(100%, 440px);
+    margin: 0 auto;
+    aspect-ratio: 4 / 5;
+    overflow: hidden;
+    border-radius: 2px;
+    background: var(--plinth);
+  }
+  /* The source has a hairline of dark border on its edges; the slight
+     scale trims it. */
+  .portrait img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 32%;
+    transform: scale(1.015);
+  }
+  .founder h2{ margin-top: clamp(2rem, 5vw, 2.75rem); }
+  .founder-text{ max-width: 54ch; margin: 1.2rem auto 0; color: var(--muted); text-wrap: pretty; }
+  .founder-text p + p{ margin-top: 1rem; }
+  .sign{ margin-top: 1.5rem; }
+  .sign b{ display: block; font-weight: 600; }
+  .sign span{ font-size: 0.9rem; color: var(--muted); }
+
   /* ---------- Comparison ---------- */
   .why{ padding-top: var(--section); }
   .cmp{
@@ -495,6 +521,16 @@
       </div>
     </div>
     <p class="names">Worked alongside <b>Jojo Bradley</b>, <b>Summerhouse Interiors</b>, <b>Clarendons Kitchens</b>, <b>Heaven &amp; Stubbs</b> and many more</p>
+  </section>
+
+  <section class="wrap founder" aria-labelledby="founder-h">
+    <div class="portrait"><img src="leo-frater.jpg" alt="Leo Frater, founder of Foxd Media, in a kitchen showroom" width="1179" height="1744" loading="lazy"></div>
+    <h2 id="founder-h">Hi, I&rsquo;m <em>Leo</em></h2>
+    <div class="founder-text">
+      <p>I spent my first years in business making and fitting bespoke antique mirrors and splashbacks, over five hundred pieces sold face to face to the same homeowners your kitchens and bathrooms are made for.</p>
+      <p>Then I ran the residential side of Mirrorworks: the sales, the marketing and the fulfilment. Foxd exists to do that for you, and you deal with me, not an account manager.</p>
+    </div>
+    <p class="sign"><b>Leo Frater</b><span>Founder, Foxd Media</span></p>
   </section>
 
   <section class="wrap why" aria-labelledby="why-h">
