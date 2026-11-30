@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en-GB" data-palette="plaster">
+<html lang="en-GB">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -14,12 +14,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="https://assets.calendly.com/assets/external/widget.css" rel="stylesheet">
 <style>
-  /* Three colourways taken from kitchen finishes: plaster walls, a painted
-     navy cabinet and a deep green one, each with brass hardware. Text is
-     checked against its ground: ink 10.9:1 or better, muted and brass
-     5.3:1 or better. --faint is for rules and marks only, never words. */
-  :root,
-  :root[data-palette="plaster"]{
+  /* Plaster walls with brass hardware, taken from kitchen finishes. Text is
+     checked against the ground: ink 14.9:1, muted 6:1, brass 5.4:1.
+     --faint is for rules and marks only, never words. */
+  :root{
     color-scheme: light;
     --bg: #F1ECE3;
     --ink: #1A1916;
@@ -33,39 +31,6 @@
     --btn-ink: #F1ECE3;
     --plinth: #E3DCCF;
     --plan-opacity: 0.12;
-    --logo-filter: brightness(0);
-  }
-  :root[data-palette="navy"]{
-    color-scheme: dark;
-    --bg: #243248;
-    --ink: #F2EDE3;
-    --muted: #B9C0CC;
-    --faint: #5D6B84;
-    --rule: #3A4862;
-    --rule-strong: #F2EDE3;
-    --brass: #CDA86A;
-    --brass-mark: #CDA86A;
-    --btn-bg: #CDA86A;
-    --btn-ink: #1C2739;
-    --plinth: #1C2739;
-    --plan-opacity: 0.14;
-    --logo-filter: none;
-  }
-  :root[data-palette="green"]{
-    color-scheme: dark;
-    --bg: #27332D;
-    --ink: #EEEAE0;
-    --muted: #B3BAAF;
-    --faint: #5F6C64;
-    --rule: #3C4943;
-    --rule-strong: #EEEAE0;
-    --brass: #CDA86A;
-    --brass-mark: #CDA86A;
-    --btn-bg: #CDA86A;
-    --btn-ink: #1E2823;
-    --plinth: #1E2823;
-    --plan-opacity: 0.14;
-    --logo-filter: none;
   }
   :root{
     --serif: 'Bodoni Moda', 'Didot', 'Bodoni 72', Georgia, serif;
@@ -90,7 +55,6 @@
     line-height: 1.6;
     -webkit-font-smoothing: antialiased;
     text-align: center;
-    transition: background-color 0.25s ease, color 0.25s ease;
   }
 
   img,svg{ max-width: 100%; display: block; }
@@ -160,7 +124,8 @@
     padding-block: clamp(1.1rem, 3vw, 1.6rem);
     border-bottom: 1px solid var(--rule);
   }
-  .logo img{ height: 48px; width: auto; filter: var(--logo-filter); }
+  /* The logo file is cream on transparent; on plaster it prints black. */
+  .logo img{ height: 48px; width: auto; filter: brightness(0); }
 
   /* ---------- Spec strip: the drafting dimension line studios read off an
      elevation. Stacks under 680px, where the rules cannot flank the text. */
@@ -446,37 +411,6 @@
     .foot{ flex-direction: column; justify-content: center; }
   }
 
-  /* ---------- Review-only colour switcher. Remove before launch. ---------- */
-  .swatch{
-    position: fixed;
-    right: 16px;
-    bottom: 16px;
-    z-index: 50;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    padding: 6px 6px 6px 12px;
-    background: var(--bg);
-    border: 1px solid var(--rule-strong);
-    border-radius: 3px;
-    font-size: 0.8rem;
-    color: var(--muted);
-    box-shadow: 0 6px 24px rgba(0,0,0,0.18);
-  }
-  .swatch button{
-    font: inherit;
-    font-weight: 600;
-    color: var(--ink);
-    background: none;
-    border: 1px solid var(--rule);
-    border-radius: 2px;
-    padding: 0.35em 0.7em;
-    cursor: pointer;
-  }
-  .swatch button[aria-pressed="true"]{ background: var(--ink); color: var(--bg); border-color: var(--ink); }
-  @media (max-width: 520px){
-    .swatch{ left: 16px; right: 16px; justify-content: center; }
-  }
 </style>
 </head>
 <body>
@@ -604,14 +538,6 @@
   <p>&copy; 2026 Foxd Media</p>
 </footer>
 
-<!-- Review-only colour switcher. Remove before launch. -->
-<div class="swatch" role="group" aria-label="Colourway">
-  <span>Colours</span>
-  <button type="button" data-set="plaster" aria-pressed="true">Plaster</button>
-  <button type="button" data-set="navy" aria-pressed="false">Navy</button>
-  <button type="button" data-set="green" aria-pressed="false">Green</button>
-</div>
-
 <script>
   // Book buttons open Calendly's scheduler over the page. Where the widget
   // has not loaded (blocked script, no JavaScript) they stay plain links.
@@ -621,28 +547,6 @@
     e.preventDefault();
     window.Calendly.initPopupWidget({ url: a.href });
   });
-
-  // Review-only colour switcher. Remove before launch.
-  (function(){
-    var root = document.documentElement;
-    var themeMeta = document.querySelector('meta[name="theme-color"]');
-    var names = ['plaster', 'navy', 'green'];
-    function set(name){
-      root.setAttribute('data-palette', name);
-      document.querySelectorAll('.swatch button').forEach(function(b){
-        b.setAttribute('aria-pressed', String(b.dataset.set === name));
-      });
-      themeMeta.setAttribute('content', getComputedStyle(root).getPropertyValue('--bg').trim());
-      try{ localStorage.setItem('foxd-palette', name); }catch(e){}
-    }
-    var start = new URLSearchParams(location.search).get('palette');
-    if (names.indexOf(start) < 0){ try{ start = localStorage.getItem('foxd-palette'); }catch(e){} }
-    if (names.indexOf(start) >= 0) set(start);
-    document.querySelector('.swatch').addEventListener('click', function(e){
-      var b = e.target.closest('button[data-set]');
-      if (b) set(b.dataset.set);
-    });
-  })();
 </script>
 <script src="https://assets.calendly.com/assets/external/widget.js" async></script>
 <script src="https://fast.wistia.com/player.js" async></script>
