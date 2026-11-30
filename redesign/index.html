@@ -32,6 +32,7 @@
     --btn-bg: #1A1916;
     --btn-ink: #F1ECE3;
     --plinth: #E3DCCF;
+    --plan-opacity: 0.12;
     --logo-filter: brightness(0);
   }
   :root[data-palette="navy"]{
@@ -47,6 +48,7 @@
     --btn-bg: #CDA86A;
     --btn-ink: #1C2739;
     --plinth: #1C2739;
+    --plan-opacity: 0.14;
     --logo-filter: none;
   }
   :root[data-palette="green"]{
@@ -62,6 +64,7 @@
     --btn-bg: #CDA86A;
     --btn-ink: #1E2823;
     --plinth: #1E2823;
+    --plan-opacity: 0.14;
     --logo-filter: none;
   }
   :root{
@@ -388,28 +391,40 @@
   .quote-by b{ display: block; font-weight: 600; }
   .quote-by span{ font-size: 0.9rem; color: var(--muted); }
 
-  /* ---------- Close: set against a tiled splashback, 100mm squares that
-     fade out towards the edges. ---------- */
-  .close{
-    position: relative;
-    margin-top: var(--section);
-    padding-block: var(--section);
-    isolation: isolate;
-  }
-  .close::before{
-    content: "";
+  /* ---------- Background drawings: a kitchen elevation behind the hero
+     and a bathroom plan behind the close, drawn in 1px lines at low
+     strength and faded out towards their edges. ---------- */
+  .band{ position: relative; overflow: hidden; overflow: clip; isolation: isolate; }
+  .plan{
     position: absolute;
-    inset: 0;
+    left: 50%;
     z-index: -1;
-    background-image:
-      linear-gradient(var(--rule) 1px, transparent 1px),
-      linear-gradient(90deg, var(--rule) 1px, transparent 1px);
-    background-size: 56px 56px;
-    background-position: center center;
-    -webkit-mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 30%, transparent 75%);
-            mask-image: radial-gradient(ellipse 60% 70% at 50% 50%, #000 30%, transparent 75%);
+    color: var(--ink);
+    opacity: var(--plan-opacity);
     pointer-events: none;
+    -webkit-mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
+            mask-image: radial-gradient(ellipse 50% 50% at 50% 50%, #000 55%, transparent 100%);
   }
+  .plan svg{ width: 100%; height: auto; }
+  .plan svg *{ vector-effect: non-scaling-stroke; }
+  .plan text{ font-family: var(--sans); letter-spacing: 0.04em; }
+  .plan-kitchen{
+    top: clamp(1.5rem, 5vw, 4rem);
+    width: clamp(900px, 100vw, 1500px);
+    transform: translateX(-50%);
+  }
+  /* The plan takes the band's full height so its fade, not the band's
+     edge, is what ends it. */
+  .plan-bath{
+    top: 0;
+    height: 100%;
+    aspect-ratio: 3440 / 2960;
+    transform: translateX(-50%);
+  }
+  .plan-bath svg{ width: 100%; height: 100%; }
+
+  .band-close{ margin-top: var(--section); }
+  .close{ padding-block: var(--section); }
   .close .promise{ margin-top: 1.1rem; color: var(--muted); }
 
   .foot{
@@ -473,6 +488,8 @@
 
 <main id="top">
 
+  <div class="band">
+  <div class="plan plan-kitchen" aria-hidden="true"><svg viewBox="-40 -40 4680 2900" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><line x1="0" y1="2400" x2="4600" y2="2400"/><line x1="800" y1="2250" x2="4400" y2="2250"/><line x1="4400" y1="2250" x2="4400" y2="2400"/><rect x="790" y="1500" width="3620" height="40"/><line x1="800" y1="1540" x2="800" y2="2250"/><line x1="1400" y1="1540" x2="1400" y2="2250"/><line x1="2000" y1="1540" x2="2000" y2="2250"/><line x1="2600" y1="1540" x2="2600" y2="2250"/><line x1="3200" y1="1540" x2="3200" y2="2250"/><line x1="3800" y1="1540" x2="3800" y2="2250"/><line x1="4400" y1="1540" x2="4400" y2="2250"/><rect x="804" y="1544" width="592" height="216"/><rect x="854" y="1594" width="492" height="116"/><line x1="1020.0" y1="1634" x2="1180.0" y2="1634"/><line x1="1020.0" y1="1622" x2="1020.0" y2="1646"/><line x1="1180.0" y1="1622" x2="1180.0" y2="1646"/><rect x="804" y="1764" width="592" height="240"/><rect x="854" y="1814" width="492" height="140"/><line x1="1020.0" y1="1854" x2="1180.0" y2="1854"/><line x1="1020.0" y1="1842" x2="1020.0" y2="1866"/><line x1="1180.0" y1="1842" x2="1180.0" y2="1866"/><rect x="804" y="2008" width="592" height="238"/><rect x="854" y="2058" width="492" height="138"/><line x1="1020.0" y1="2098" x2="1180.0" y2="2098"/><line x1="1020.0" y1="2086" x2="1020.0" y2="2110"/><line x1="1180.0" y1="2086" x2="1180.0" y2="2110"/><rect x="1404" y="1544" width="592" height="702"/><rect x="1474" y="1614" width="452" height="562"/><line x1="1930" y1="1610" x2="1930" y2="1730"/><line x1="1918" y1="1610" x2="1942" y2="1610"/><line x1="1918" y1="1730" x2="1942" y2="1730"/><rect x="2004" y="1544" width="592" height="336"/><rect x="2064" y="1604" width="472" height="216"/><line x1="2220.0" y1="1644" x2="2380.0" y2="1644"/><line x1="2220.0" y1="1632" x2="2220.0" y2="1656"/><line x1="2380.0" y1="1632" x2="2380.0" y2="1656"/><rect x="2004" y="1884" width="592" height="362"/><rect x="2064" y="1944" width="472" height="242"/><line x1="2220.0" y1="1984" x2="2380.0" y2="1984"/><line x1="2220.0" y1="1972" x2="2220.0" y2="1996"/><line x1="2380.0" y1="1972" x2="2380.0" y2="1996"/><rect x="2060" y="1488" width="480" height="12"/><rect x="2604" y="1544" width="592" height="702"/><rect x="2674" y="1614" width="452" height="562"/><line x1="2820.0" y1="1610" x2="2980.0" y2="1610"/><line x1="2820.0" y1="1598" x2="2820.0" y2="1622"/><line x1="2980.0" y1="1598" x2="2980.0" y2="1622"/><rect x="3204" y="1544" width="294" height="702"/><rect x="3264" y="1604" width="174" height="582"/><rect x="3502" y="1544" width="294" height="702"/><rect x="3562" y="1604" width="174" height="582"/><line x1="3470" y1="1610" x2="3470" y2="1730"/><line x1="3458" y1="1610" x2="3482" y2="1610"/><line x1="3458" y1="1730" x2="3482" y2="1730"/><line x1="3530" y1="1610" x2="3530" y2="1730"/><line x1="3518" y1="1610" x2="3542" y2="1610"/><line x1="3518" y1="1730" x2="3542" y2="1730"/><rect x="3804" y="1544" width="592" height="702"/><rect x="3874" y="1614" width="452" height="562"/><line x1="3870" y1="1610" x2="3870" y2="1730"/><line x1="3858" y1="1610" x2="3882" y2="1610"/><line x1="3858" y1="1730" x2="3882" y2="1730"/><path d="M3500,1500 L3500,1330 A70,70 0 0 1 3640,1330 L3640,1380"/><line x1="3460" y1="1500" x2="3540" y2="1500"/><rect x="200" y="150" width="600" height="2100"/><line x1="200" y1="2400" x2="200" y2="2250"/><line x1="200" y1="2250" x2="800" y2="2250"/><rect x="204" y="154" width="592" height="1042"/><rect x="274" y="224" width="452" height="902"/><rect x="204" y="1200" width="592" height="1046"/><rect x="274" y="1270" width="452" height="906"/><line x1="730" y1="1060" x2="730" y2="1180"/><line x1="718" y1="1060" x2="742" y2="1060"/><line x1="718" y1="1180" x2="742" y2="1180"/><line x1="730" y1="1220" x2="730" y2="1340"/><line x1="718" y1="1220" x2="742" y2="1220"/><line x1="718" y1="1340" x2="742" y2="1340"/><rect x="804" y="330" width="492" height="720"/><rect x="864" y="390" width="372" height="600"/><rect x="1304" y="330" width="492" height="720"/><rect x="1364" y="390" width="372" height="600"/><rect x="3904" y="330" width="492" height="720"/><rect x="3964" y="390" width="372" height="600"/><line x1="1240" y1="920" x2="1240" y2="1020"/><line x1="1228" y1="920" x2="1252" y2="920"/><line x1="1228" y1="1020" x2="1252" y2="1020"/><line x1="1360" y1="920" x2="1360" y2="1020"/><line x1="1348" y1="920" x2="1372" y2="920"/><line x1="1348" y1="1020" x2="1372" y2="1020"/><line x1="3960" y1="920" x2="3960" y2="1020"/><line x1="3948" y1="920" x2="3972" y2="920"/><line x1="3948" y1="1020" x2="3972" y2="1020"/><rect x="1850" y="800" width="900" height="50"/><path d="M1900,800 L2150,600 L2450,600 L2700,800"/><rect x="2150" y="0" width="300" height="600"/><rect x="3150" y="450" width="700" height="800"/><rect x="3200" y="500" width="600" height="700"/><line x1="3500" y1="500" x2="3500" y2="1200"/><line x1="3200" y1="760" x2="3800" y2="760"/><rect x="3110" y="1250" width="780" height="30"/><line x1="800" y1="2520" x2="1400" y2="2520"/><line x1="772" y1="2548" x2="828" y2="2492"/><line x1="1372" y1="2548" x2="1428" y2="2492"/><text fill="currentColor" stroke="none" x="1100.0" y="2498" font-size="46" text-anchor="middle">600</text><line x1="1400" y1="2520" x2="2000" y2="2520"/><line x1="1372" y1="2548" x2="1428" y2="2492"/><line x1="1972" y1="2548" x2="2028" y2="2492"/><text fill="currentColor" stroke="none" x="1700.0" y="2498" font-size="46" text-anchor="middle">600</text><line x1="2000" y1="2520" x2="2600" y2="2520"/><line x1="1972" y1="2548" x2="2028" y2="2492"/><line x1="2572" y1="2548" x2="2628" y2="2492"/><text fill="currentColor" stroke="none" x="2300.0" y="2498" font-size="46" text-anchor="middle">600</text><line x1="2600" y1="2520" x2="3200" y2="2520"/><line x1="2572" y1="2548" x2="2628" y2="2492"/><line x1="3172" y1="2548" x2="3228" y2="2492"/><text fill="currentColor" stroke="none" x="2900.0" y="2498" font-size="46" text-anchor="middle">600</text><line x1="3200" y1="2520" x2="3800" y2="2520"/><line x1="3172" y1="2548" x2="3228" y2="2492"/><line x1="3772" y1="2548" x2="3828" y2="2492"/><text fill="currentColor" stroke="none" x="3500.0" y="2498" font-size="46" text-anchor="middle">600</text><line x1="3800" y1="2520" x2="4400" y2="2520"/><line x1="3772" y1="2548" x2="3828" y2="2492"/><line x1="4372" y1="2548" x2="4428" y2="2492"/><text fill="currentColor" stroke="none" x="4100.0" y="2498" font-size="46" text-anchor="middle">600</text><line x1="200" y1="2660" x2="4400" y2="2660"/><line x1="172" y1="2688" x2="228" y2="2632"/><line x1="4372" y1="2688" x2="4428" y2="2632"/><text fill="currentColor" stroke="none" x="2300.0" y="2638" font-size="46" text-anchor="middle">4200</text><line x1="90" y1="1500" x2="90" y2="2400"/><line x1="62" y1="1528" x2="118" y2="1472"/><line x1="62" y1="2428" x2="118" y2="2372"/><text fill="currentColor" stroke="none" x="66" y="1950.0" font-size="46" text-anchor="middle" transform="rotate(-90 66 1950.0)">900</text><line x1="90" y1="1050" x2="90" y2="1500"/><line x1="62" y1="1078" x2="118" y2="1022"/><line x1="62" y1="1528" x2="118" y2="1472"/><text fill="currentColor" stroke="none" x="66" y="1275.0" font-size="46" text-anchor="middle" transform="rotate(-90 66 1275.0)">450</text><line x1="90" y1="330" x2="90" y2="1050"/><line x1="62" y1="358" x2="118" y2="302"/><line x1="62" y1="1078" x2="118" y2="1022"/><text fill="currentColor" stroke="none" x="66" y="690.0" font-size="46" text-anchor="middle" transform="rotate(-90 66 690.0)">720</text><line x1="2300" y1="560" x2="2300" y2="1480" stroke-dasharray="60 20 10 20"/><text fill="currentColor" stroke="none" x="4400" y="2800" font-size="44" text-anchor="end">ELEVATION A &#183; KITCHEN &#183; 1:20</text></svg></div>
   <section class="wrap hero">
     <div class="spec">
       <span class="spec-end" aria-hidden="true"></span>
@@ -496,6 +513,7 @@
       <p class="cta-note">A short call to see if your area is still open. We take one studio per catchment area.</p>
     </div>
   </section>
+  </div>
 
   <section class="wrap results" aria-label="Results">
     <div class="figs">
@@ -563,6 +581,8 @@
     </figure>
   </section>
 
+  <div class="band band-close">
+  <div class="plan plan-bath" aria-hidden="true"><svg viewBox="-60 -60 3440 2960" xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-width="1" vector-effect="non-scaling-stroke"><path d="M2300,2700 L100,2700 L100,100 L3300,100 L3300,2700 L3100,2700"/><path d="M2300,2600 L200,2600 L200,200 L3200,200 L3200,2600 L3100,2600"/><line x1="2300" y1="2600" x2="2300" y2="2700"/><line x1="3100" y1="2600" x2="3100" y2="2700"/><line x1="3100" y1="2600" x2="3100" y2="1800"/><path d="M2300,2600 A800,800 0 0 1 3100,1800" stroke-dasharray="30 18"/><rect x="220" y="220" width="1700" height="750"/><rect x="320" y="300" width="1520" height="590" rx="220"/><circle cx="430" cy="595" r="32"/><line x1="240" y1="560" x2="300" y2="560"/><line x1="240" y1="630" x2="300" y2="630"/><rect x="220" y="1180" width="200" height="380"/><path d="M420,1230 L560,1230 A200,160 0 0 1 560,1510 L420,1510"/><rect x="220" y="1820" width="500" height="600"/><ellipse cx="450" cy="2120" rx="150" ry="200"/><circle cx="450" cy="2120" r="22"/><rect x="2280" y="220" width="900" height="900"/><line x1="2430" y1="220" x2="2430" y2="1120"/><line x1="2580" y1="220" x2="2580" y2="1120"/><line x1="2730" y1="220" x2="2730" y2="1120"/><line x1="2880" y1="220" x2="2880" y2="1120"/><line x1="3030" y1="220" x2="3030" y2="1120"/><line x1="2280" y1="370" x2="3180" y2="370"/><line x1="2280" y1="520" x2="3180" y2="520"/><line x1="2280" y1="670" x2="3180" y2="670"/><line x1="2280" y1="820" x2="3180" y2="820"/><line x1="2280" y1="970" x2="3180" y2="970"/><circle cx="2730" cy="670" r="40"/><rect x="2280" y="1110" width="620" height="20"/><rect x="3130" y="1400" width="50" height="500"/><line x1="3130" y1="1440" x2="3180" y2="1440"/><line x1="3130" y1="1500" x2="3180" y2="1500"/><line x1="3130" y1="1560" x2="3180" y2="1560"/><line x1="3130" y1="1620" x2="3180" y2="1620"/><line x1="3130" y1="1680" x2="3180" y2="1680"/><line x1="3130" y1="1740" x2="3180" y2="1740"/><line x1="3130" y1="1800" x2="3180" y2="1800"/><line x1="3130" y1="1860" x2="3180" y2="1860"/><line x1="200" y1="40" x2="3200" y2="40"/><line x1="172" y1="68" x2="228" y2="12"/><line x1="3172" y1="68" x2="3228" y2="12"/><text fill="currentColor" stroke="none" x="1700.0" y="18" font-size="46" text-anchor="middle">3000</text><line x1="40" y1="200" x2="40" y2="2600"/><line x1="12" y1="228" x2="68" y2="172"/><line x1="12" y1="2628" x2="68" y2="2572"/><text fill="currentColor" stroke="none" x="16" y="1400.0" font-size="46" text-anchor="middle" transform="rotate(-90 16 1400.0)">2400</text><line x1="220" y1="1060" x2="1920" y2="1060"/><line x1="192" y1="1088" x2="248" y2="1032"/><line x1="1892" y1="1088" x2="1948" y2="1032"/><text fill="currentColor" stroke="none" x="1070.0" y="1038" font-size="46" text-anchor="middle">1700</text><text fill="currentColor" stroke="none" x="3200" y="2820" font-size="44" text-anchor="end">PLAN &#183; BATHROOM &#183; 1:25</text></svg></div>
   <section class="wrap close" aria-labelledby="close-h">
     <h2 id="close-h">See if your <em>area is open</em></h2>
     <p class="promise">One studio per catchment area. If yours is still free, we&rsquo;ll map out what a campaign looks like for your showroom.</p>
@@ -570,6 +590,7 @@
       <a href="https://calendly.com/leo-foxdmedia/discovery" target="_blank" rel="noopener" class="btn js-book">Book a call &rarr;</a>
     </div>
   </section>
+  </div>
 
 </main>
 
