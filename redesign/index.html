@@ -174,7 +174,7 @@
   }
   .link:hover{ text-decoration-thickness: 2px; }
   .cta{ margin-top: clamp(2rem, 5vw, 2.75rem); }
-  .cta-note{ font-size: 0.9rem; color: var(--muted); margin-top: 1rem; }
+  .cta-row{ display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 1rem 1.75rem; }
 
   /* ---------- Top bar ---------- */
   .top{
@@ -610,9 +610,9 @@
       <wistia-player media-id="1boe8wjjmk" aspect="1.7777777777777777"></wistia-player>
     </div>
 
-    <div class="cta veil">
+    <div class="cta cta-row veil">
       <a href="https://calendly.com/leo-foxdmedia/discovery" target="_blank" rel="noopener" class="btn js-book">Book a discovery call &rarr;</a>
-      <p class="cta-note">Let&rsquo;s see if we&rsquo;re a good fit to partner up and help you grow. We only work with one company per area.</p>
+      <a href="#how" class="link">See how it works</a>
     </div>
   </section>
 
@@ -671,7 +671,7 @@
     </div>
   </section>
 
-  <section class="wrap how" aria-labelledby="how-h">
+  <section class="wrap how" id="how" aria-labelledby="how-h">
     <div class="sec-head veil">
       <span class="label">What we do</span>
       <h2 id="how-h">How it <em>works</em></h2>
@@ -798,7 +798,7 @@
     <div class="close-copy veil">
       <span class="label">Work with us</span>
       <h2 id="close-h">Looking for a partner <em>in your area</em></h2>
-      <p class="promise">We only work with one company per area. Book a discovery call and let&rsquo;s see if we&rsquo;re a good fit to create demand and help you grow.</p>
+      <p class="promise">We only work with one company per area.</p>
       <div class="cta">
         <a href="https://calendly.com/leo-foxdmedia/discovery" target="_blank" rel="noopener" class="btn js-book">Book a discovery call &rarr;</a>
       </div>
