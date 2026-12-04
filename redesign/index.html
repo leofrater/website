@@ -266,6 +266,18 @@
   }
   .hero .cta{ max-width: 560px; margin-inline: auto; }
 
+  /* Small spaced label over each section heading, and the one-line lead
+     some sections carry under it. */
+  section .label + h2{ margin-top: 0.9rem; }
+  .sec-head{ max-width: 760px; margin: 0 auto clamp(2rem, 5vw, 3rem); }
+  .sec-lead{
+    color: var(--muted);
+    font-size: clamp(1.02rem, 1.8vw, 1.15rem);
+    max-width: 52ch;
+    margin: 1rem auto 0;
+    text-wrap: balance;
+  }
+
   /* ---------- Results: a run of four base units. The worktop is the heavy
      top line, each figure is a door with a brass bar handle, and the plinth
      runs along the bottom. ---------- */
@@ -361,7 +373,7 @@
 
   /* ---------- How it works ---------- */
   .how{ padding-top: var(--section); }
-  .shoot{ max-width: 960px; margin: clamp(2rem, 5vw, 3rem) auto 0; }
+  .shoot{ max-width: 960px; margin: 0 auto; }
   .shoot-frame{ aspect-ratio: 16 / 10; overflow: hidden; border-radius: 2px; background: var(--plinth); }
   .shoot-frame img{ width: 100%; height: 100%; object-fit: cover; object-position: center 46%; }
   .shoot figcaption{ font-size: 0.88rem; color: var(--muted); margin-top: 0.8rem; }
@@ -589,7 +601,7 @@
       </div>
       <h1>An agency born from <em>inside your industry</em>, not from the sidelines</h1>
       <p class="sub">Your own lead system. Built once, yours to keep.</p>
-      <p class="lead">We film your team on site, build your ads, landing page and quiz, and screen every enquiry before it reaches your phone. You pay once for the build. After that you only pay for the qualified enquiries it sends you.</p>
+      <p class="lead">We film you, your team and your finished rooms, and put them in front of the homeowners you actually want to work for. By the time they enquire they already know you, so you spend your week choosing jobs, not chasing them.</p>
       <p class="promise"><b>You pay on our performance, per qualified lead.</b> No monthly fee. No minimum term. Not happy? You leave with a full ad system and funnel, built for you.</p>
       <span class="label vsl-k">Watch the video to see how it works</span>
     </div>
@@ -604,7 +616,11 @@
     </div>
   </section>
 
-  <section class="wrap results" aria-label="Results">
+  <section class="wrap results" aria-labelledby="results-h">
+    <div class="sec-head veil">
+      <span class="label">The track record</span>
+      <h2 id="results-h">A full diary, <em>not a lucky month</em></h2>
+    </div>
     <div class="figs">
       <div class="fig">
         <div class="fig-v">3<span class="arr" aria-hidden="true">&rarr;</span>10</div>
@@ -635,6 +651,7 @@
 
   <section class="wrap problem" aria-labelledby="problem-h">
     <div class="veil">
+      <span class="label">The problem</span>
       <h2 id="problem-h">Most leads were never <em>going to buy</em></h2>
       <div class="points">
         <div class="point">
@@ -650,12 +667,16 @@
           <p>No budget, no timeline, no second decision-maker. Your designer drives out to find that out.</p>
         </div>
       </div>
-      <p class="fix">We fix all three. Enquiries from your own ads, qualified before they reach you, so you only contact the ones who are interested.</p>
+      <p class="fix">We work the other way round. Homeowners get to know you first, only the interested ones come through, and you win on your work, not your price.</p>
     </div>
   </section>
 
   <section class="wrap how" aria-labelledby="how-h">
-    <h2 id="how-h" class="veil">How it <em>works</em></h2>
+    <div class="sec-head veil">
+      <span class="label">What we do</span>
+      <h2 id="how-h">How it <em>works</em></h2>
+      <p class="sec-lead">Nobody hands a five-figure kitchen to a name they&rsquo;ve never heard of. So we make sure they know you, your team and your work long before they pick up the phone. Done for you, start to finish.</p>
+    </div>
     <figure class="shoot">
       <div class="shoot-frame"><img src="ad-shoot.jpg" alt="An ad shoot in a client's kitchen: camera on a tripod, a reflector on a stand and the script open on a laptop" width="1125" height="1500" loading="lazy"></div>
       <figcaption class="veil">On an ad shoot. Your projects and your team on camera, so homeowners trust you before they enquire.</figcaption>
@@ -699,11 +720,12 @@
   <section class="wrap founder" aria-labelledby="founder-h">
     <div class="portrait"><img src="leo-frater.jpg" alt="Leo Frater, founder of Foxd Media, in a kitchen showroom" width="1179" height="1744" loading="lazy"></div>
     <div class="founder-copy veil">
+      <span class="label">Who you&rsquo;ll work with</span>
       <h2 id="founder-h">Hi, I&rsquo;m <em>Leo</em></h2>
       <p class="founder-kicker">I&rsquo;ve made it, fitted it, sold it and marketed it.</p>
       <div class="founder-text">
         <p>I co-ran Mirrorworks with my father, and the residential side was mine: bespoke antique mirrors and splashbacks, over five hundred pieces sold face to face to the same homeowners your kitchens and bathrooms are made for. With Meta ads I took it from 3 sales a month to 10 a week.</p>
-        <p>Foxd exists to do that for you, and you deal with me, not an account manager.</p>
+        <p>Foxd exists to do that for you, and you deal with me, not an account manager. It&rsquo;s built for kitchen and bathroom companies and nobody else, so nothing we make is off the shelf.</p>
       </div>
       <p class="sign"><b>Leo Frater</b><span>Founder, Foxd Media</span></p>
     </div>
@@ -712,6 +734,7 @@
   <section class="wrap why" aria-labelledby="why-h">
     <div class="why-copy veil">
       <h2 id="why-h"><em>Why</em> Foxd</h2>
+      <p class="sec-lead">Other agencies hand you a list of names. We make you the company those names were already looking for.</p>
       <table class="cmp">
         <thead>
           <tr><th scope="col"><span class="sr">Compared</span></th><th scope="col">Most agencies</th><th scope="col" class="us">Foxd Media</th></tr>
@@ -737,6 +760,7 @@
 
   <section class="wrap ref" aria-labelledby="ref-h">
     <div class="ref-copy veil">
+      <span class="label">In their words</span>
       <h2 id="ref-h">Don&rsquo;t take it <em>from me</em></h2>
       <figure class="quote">
         <p class="pull" aria-hidden="true">&ldquo;I wouldn&rsquo;t hesitate to recommend him.&rdquo;</p>
@@ -772,6 +796,7 @@
 
   <section class="wrap close" aria-labelledby="close-h">
     <div class="close-copy veil">
+      <span class="label">Work with us</span>
       <h2 id="close-h">Looking for a partner <em>in your area</em></h2>
       <p class="promise">We only work with one company per area. Book a discovery call and let&rsquo;s see if we&rsquo;re a good fit to create demand and help you grow.</p>
       <div class="cta">
