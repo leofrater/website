@@ -697,7 +697,7 @@
       <h2 id="weekly-h">From one lead a week <em>to two a day</em></h2>
     </div>
     <figure class="panel">
-      <p class="cap">Completed quote requests per week, April to November 2026. <b>Brass weeks</b> are the three months the ads ran.</p>
+      <p class="cap">Completed quote requests per week from April 2026. <b>Brass weeks</b> are the ads running.</p>
       <div class="plot" id="weekly"><svg role="img" aria-labelledby="weekly-h"></svg><div class="tip" aria-hidden="true"></div></div>
       <details class="data">
         <summary>See the weekly numbers</summary>
@@ -721,7 +721,7 @@
       <div>
         <span class="label">The results</span>
         <h3>5 to 10 paid jobs a week</h3>
-        <p>221 enquiries at &pound;12.22 each, and at least 65 paid jobs at an average of &pound;600. That is &pound;39,000+ from &pound;2,700, and 16 more enquiries came in after the ads stopped.</p>
+        <p>221 enquiries at &pound;12.22 each, and at least 65 paid jobs at an average of &pound;600. That is &pound;39,000+ from &pound;2,700.</p>
       </div>
     </div>
   </section>
@@ -773,8 +773,9 @@
 
   (function(){
     // Completed quote requests per week from the Tally form, weeks starting
-    // Monday 13 April 2026. Ads ran in weeks 5 to 18 (about 24 May to 22 Aug).
-    var weeks = [1,1,3,3,0,5,19,18,15,8,16,13,14,14,10,17,11,12,15,1,3,0,1,0,3,0,1,3,0,1,3];
+    // Monday 13 April 2026: the five weeks before the ads, then the ad weeks
+    // from about 24 May. The chart ends with the ad run.
+    var weeks = [1,1,3,3,0,5,19,18,15,8,16,13,14,14,10,17,11,12,15];
     var LIVE_FROM = 5, LIVE_TO = 18;
     var BRASS = '#946318', GREY = '#A8A091';
     var start = new Date(2026, 3, 13);
@@ -808,7 +809,9 @@
       });
       var lx = ml + bw * LIVE_FROM, lw = bw * (LIVE_TO - LIVE_FROM + 1);
       o += '<rect x="' + lx + '" y="' + (mt - 30) + '" width="' + lw + '" height="' + (ih + 30) + '" fill="' + BRASS + '" fill-opacity="0.07"/>';
-      o += '<text x="' + (lx + 6) + '" y="' + (mt - 14) + '" class="brass">' + (narrow ? 'Ads live' : 'Ads live, 24 May to 22 Aug') + '</text>';
+      o += '<text x="' + (lx + 6) + '" y="' + (mt - 14) + '" class="brass">' + (narrow ? 'Ads live' : 'Ads live from 24 May') + '</text>';
+      o += '<text x="' + (ml + 4) + '" y="' + (mt - 14) + '" class="strong">' + (narrow ? 'Before' : 'Before the ads') + '</text>';
+      o += '<text x="' + (ml + 4) + '" y="' + (mt + 2) + '">' + (narrow ? '1 a week' : 'about 1 a week') + '</text>';
       weeks.forEach(function(v, i){
         var cx = ml + bw * i + bw / 2, live = i >= LIVE_FROM && i <= LIVE_TO;
         if (v > 0){
@@ -820,14 +823,10 @@
         o += '<rect class="hit" data-i="' + i + '" x="' + (ml + bw * i) + '" y="' + mt + '" width="' + bw + '" height="' + ih + '" fill="transparent"/>';
       });
       o += '<line x1="' + ml + '" x2="' + (W - mr) + '" y1="' + (mt + ih) + '" y2="' + (mt + ih) + '" stroke="#5E584E" stroke-width="1"/>';
-      ['Apr','May','Jun','Jul','Aug','Sep','Oct','Nov'].forEach(function(m, k){
+      ['Apr','May','Jun','Jul','Aug'].forEach(function(m, k){
         var d = new Date(2026, 3 + k, 1), wi = k ? (d - start) / 864e5 / 7 : 0;
-        if (narrow && k % 2) return;
         o += '<text x="' + (ml + bw * wi) + '" y="' + (mt + ih + 18) + '">' + m + '</text>';
       });
-      var ox = ml + bw * (LIVE_TO + 1) + (W - mr - (ml + bw * (LIVE_TO + 1))) / 2;
-      o += '<text x="' + ox + '" y="' + y(13) + '" text-anchor="middle" class="strong">Ads off</text>';
-      o += '<text x="' + ox + '" y="' + (y(13) + 16) + '" text-anchor="middle">16 more leads</text>';
       svg.innerHTML = o;
     }
     new ResizeObserver(draw).observe(box);
